@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GHID Collecte — plateforme humanitaire de données</title>
+<meta name="description" content="Plateforme de collecte humanitaire : enregistrement des bénéficiaires, témoignages, suivi par zone, contrôle qualité, tableau de bord et rapports, utilisable hors réseau.">
+<meta name="theme-color" content="#0B6B2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B6B2C'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='24' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="saut" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+<header class="entete">
+  <div class="marque">
+    <span class="logo" aria-hidden="true">G</span>
+    <div>
+      <h1 data-i18n="appName">GHID · Collecte humanitaire</h1>
+      <p data-i18n="appTag">Enregistrement des bénéficiaires et des témoignages · Goma et Nyiragongo</p>
+    </div>
+  </div>
+  <div class="entete-actions">
+    <span class="etat-reseau" id="etatReseau" title="État du réseau"><span class="point"></span><span data-i18n="online">en ligne</span></span>
+    <button class="icone" id="btnLangue" type="button" aria-label="Changer de langue">EN</button>
+  </div>
+</header>
+
+<nav class="onglets" aria-label="Navigation principale">
+  <button type="button" data-vue="tableau" aria-selected="true"><span data-i18n="navDashboard">Tableau de bord</span></button>
+  <button type="button" data-vue="collecte" aria-selected="false"><span data-i18n="navCollect">Nouvel enregistrement</span></button>
+  <button type="button" data-vue="beneficiaires" aria-selected="false"><span data-i18n="navBenef">Bénéficiaires</span></button>
+  <button type="button" data-vue="temoignages" aria-selected="false"><span data-i18n="navTesti">Témoignages</span></button>
+  <button type="button" data-vue="zones" aria-selected="false"><span data-i18n="navZones">Zones</span></button>
+  <button type="button" data-vue="rapports" aria-selected="false"><span data-i18n="navReports">Rapports</span></button>
+  <button type="button" data-vue="reglages" aria-selected="false"><span data-i18n="navSettings">Paramètres</span></button>
+</nav>
+
+<main id="contenu">
+
+  <section id="vue-tableau" class="vue active">
+    <div class="bandeau">
+      <div>
+        <h2 data-i18n="dashTitle">Situation de la collecte</h2>
+        <p class="sous" id="dashPeriode"></p>
+      </div>
+      <button class="bouton principal" type="button" data-aller="collecte" data-i18n="actionNew">Nouvel enregistrement</button>
+    </div>
+
+    <div class="grille-kpi">
+      <article class="kpi"><b id="kpiBenef">0</b><span data-i18n="kpiBenef">Bénéficiaires enregistrés</span></article>
+      <article class="kpi"><b id="kpiFemmes">0 %</b><span data-i18n="kpiFemmes">Part de femmes</span></article>
+      <article class="kpi"><b id="kpiTemoins">0</b><span data-i18n="kpiTemoins">Témoignages recueillis</span></article>
+      <article class="kpi"><b id="kpiAttente">0</b><span data-i18n="kpiAttente">En attente de synchronisation</span></article>
+      <article class="kpi"><b id="kpiQualite">0 %</b><span data-i18n="kpiQualite">Qualité moyenne des fiches</span></article>
+      <article class="kpi"><b id="kpiConsent">0 %</b><span data-i18n="kpiConsent">Consentements documentés</span></article>
+    </div>
+
+    <div class="deux-colonnes">
+      <article class="carte">
+        <h3 data-i18n="byProgram">Répartition par programme</h3>
+        <div class="barres" id="barresProgrammes"></div>
+      </article>
+      <article class="carte">
+        <h3 data-i18n="byZone">Répartition par zone</h3>
+        <div class="barres" id="barresZones"></div>
+      </article>
+    </div>
+
+    <article class="carte">
+      <h3 data-i18n="alerts">Points de vigilance</h3>
+      <ul class="vigilance" id="listeVigilance"></ul>
+    </article>
+  </section>
+
+  <section id="vue-collecte" class="vue">
+    <div class="bandeau">
+      <div>
+        <h2 data-i18n="collectTitle">Nouvel enregistrement</h2>
+        <p class="sous" data-i18n="collectSub">Quatre étapes, enregistrées sur l'appareil même sans réseau.</p>
+      </div>
+    </div>
+
+    <ol class="etapes" id="etapes">
+      <li class="active" data-etape="1"><span>1</span><em data-i18n="step1">Identité</em></li>
+      <li data-etape="2"><span>2</span><em data-i18n="step2">Zone et vulnérabilités</em></li>
+      <li data-etape="3"><span>3</span><em data-i18n="step3">Besoins et services</em></li>
+      <li data-etape="4"><span>4</span><em data-i18n="step4">Consentement et preuves</em></li>
+    </ol>
+
+    <form id="formulaire" novalidate>
+      <fieldset class="etape active" data-etape="1">
+        <legend data-i18n="legendIdentity">Identité du bénéficiaire</legend>
+        <div class="rang">
+          <div><label for="programme" data-i18n="fieldProgram">Programme</label><select id="programme" required></select></div>
+          <div><label for="typeFiche" data-i18n="fieldRecordType">Type de fiche</label>
+            <select id="typeFiche">
+              <option value="enregistrement" data-i18n="optRegister">Enregistrement</option>
+              <option value="suivi" data-i18n="optFollowup">Suivi</option>
+              <option value="reference" data-i18n="optReferral">Référencement</option>
+            </select>
+          </div>
+        </div>
+        <div class="rang">
+          <div><label for="code" data-i18n="fieldCode">Code bénéficiaire</label><input id="code" placeholder="GHID-GOM-0001" autocomplete="off" required></div>
+          <div><label for="date" data-i18n="fieldDate">Date</label><input id="date" type="date" required></div>
+        </div>
+        <div class="rang">
+          <div><label for="nom" data-i18n="fieldName">Nom et prénom</label><input id="nom" autocomplete="name" placeholder="Nom complet"></div>
+          <div><label for="sexe" data-i18n="fieldSex">Sexe</label>
+            <select id="sexe"><option value="F" data-i18n="optF">Femme</option><option value="H" data-i18n="optM">Homme</option><option value="NP" data-i18n="optNP">Non précisé</option></select>
+          </div>
+        </div>
+        <div class="rang3">
+          <div><label for="age" data-i18n="fieldAge">Âge</label><input id="age" type="number" min="0" max="120" inputmode="numeric"></div>
+          <div><label for="menage" data-i18n="fieldHousehold">Taille du ménage</label><input id="menage" type="number" min="1" max="40" inputmode="numeric"></div>
+          <div><label for="telephone" data-i18n="fieldPhone">Téléphone</label><input id="telephone" inputmode="tel" placeholder="+243…"></div>
+        </div>
+        <div class="rang">
+          <div><label for="enqueteur" data-i18n="fieldAgent">Enquêteur</label><input id="enqueteur" autocomplete="name"></div>
+          <div><label for="langue" data-i18n="fieldLang">Langue de l'entretien</label>
+            <select id="langue"><option>Swahili</option><option>Français</option><option>Lingala</option><option>Autre</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="2">
+        <legend data-i18n="legendZone">Zone et vulnérabilités</legend>
+        <div class="rang">
+          <div><label for="zone" data-i18n="fieldZone">Zone d'intervention</label><select id="zone" required></select></div>
+          <div><label for="site" data-i18n="fieldSite">Site ou quartier</label><input id="site" placeholder="Ex. Kyeshero, Nyiragongo-Est"></div>
+        </div>
+        <div class="rang">
+          <div><label for="statut" data-i18n="fieldStatus">Statut de la personne</label>
+            <select id="statut">
+              <option value="resident" data-i18n="stResident">Résident</option>
+              <option value="deplace" data-i18n="stDisplaced">Personne déplacée</option>
+              <option value="retourne" data-i18n="stReturned">Retournée</option>
+              <option value="refugie" data-i18n="stRefugee">Réfugiée</option>
+              <option value="hote" data-i18n="stHost">Famille d'accueil</option>
+            </select>
+          </div>
+          <div><label for="handicap" data-i18n="fieldDisability">Situation de handicap</label>
+            <select id="handicap"><option value="non" data-i18n="optNo">Non</option><option value="oui" data-i18n="optYes">Oui</option><option value="np" data-i18n="optUnknown">Non précisé</option></select>
+          </div>
+        </div>
+        <label data-i18n="fieldVulnerabilities">Vulnérabilités constatées</label>
+        <div class="cases" id="casesVulnerabilites"></div>
+        <label for="difficulte" data-i18n="fieldConstraints">Difficultés d'accès et contraintes du terrain</label>
+        <textarea id="difficulte" placeholder="Route coupée, insécurité, pluie, distance, langue, refus d'un proche…"></textarea>
+        <div class="rang">
+          <div><label for="gpsPrecision" data-i18n="fieldGps">Coordonnées</label><input id="gpsPrecision" readonly placeholder="Aucune position enregistrée"></div>
+          <div><label>&nbsp;</label><button class="bouton secondaire" type="button" id="btnPosition" data-i18n="actionPosition">Relever la position</button></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="3">
+        <legend data-i18n="legendNeeds">Besoins et services reçus</legend>
+        <label data-i18n="fieldNeeds">Besoins exprimés, par ordre d'urgence</label>
+        <div class="cases" id="casesBesoins"></div>
+        <label for="service" data-i18n="fieldService">Service reçu aujourd'hui</label>
+        <select id="service"></select>
+        <label for="reference" data-i18n="fieldReferral">Référencement vers un partenaire</label>
+        <input id="reference" placeholder="Structure, service, date">
+        <label for="observation" data-i18n="fieldObservation">Observations de l'enquêteur</label>
+        <textarea id="observation" placeholder="Faits observés, éléments de contexte, suivi proposé."></textarea>
+        <div class="rang">
+          <div><label for="urgence" data-i18n="fieldUrgency">Niveau d'urgence</label>
+            <select id="urgence">
+              <option value="faible" data-i18n="urLow">Faible</option>
+              <option value="moyen" data-i18n="urMedium">Moyen</option>
+              <option value="eleve" data-i18n="urHigh">Élevé</option>
+              <option value="critique" data-i18n="urCritical">Critique</option>
+            </select>
+          </div>
+          <div><label for="suite" data-i18n="fieldFollowup">Suite à donner</label>
+            <select id="suite">
+              <option data-i18n="fuNone">Aucune</option>
+              <option data-i18n="fuVisit">Visite de suivi</option>
+              <option data-i18n="fuReferral">Référencement</option>
+              <option data-i18n="fuAssistance">Assistance matérielle</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape" data-etape="4">
+        <legend data-i18n="legendConsent">Consentement et preuves</legend>
+        <div class="consentement">
+          <p id="texteConsentement"></p>
+          <label class="case-ligne"><input type="checkbox" id="consentement"> <span data-i18n="consentCheck">La personne a compris et accepte l'enregistrement de ses données.</span></label>
+          <label class="case-ligne"><input type="checkbox" id="consentementMedia"> <span data-i18n="consentMedia">Elle accepte la photo ou l'enregistrement audio.</span></label>
+          <label class="case-ligne"><input type="checkbox" id="anonyme"> <span data-i18n="consentAnon">Fiche anonymisée : aucun nom, aucun téléphone conservé.</span></label>
+        </div>
+        <label data-i18n="fieldPhotos">Photos justificatives</label>
+        <input type="file" id="photos" accept="image/*" capture="environment" multiple>
+        <div class="apercus" id="apercus"></div>
+        <div class="rang">
+          <div><label data-i18n="fieldAudio">Témoignage audio</label><button class="bouton secondaire" type="button" id="btnAudio" data-i18n="actionRecord">Enregistrer un témoignage</button></div>
+          <div><label data-i18n="fieldQuality">Qualité de la fiche</label><div class="jauge"><div id="jaugeQualite"></div></div><p class="sous" id="texteQualite">0 %</p></div>
+        </div>
+        <p class="note" id="noteCapture"></p>
+      </fieldset>
+
+      <div class="pied-formulaire">
+        <button class="bouton secondaire" type="button" id="btnPrecedent" data-i18n="actionPrevious">Précédent</button>
+        <button class="bouton principal" type="button" id="btnSuivant" data-i18n="actionNext">Suivant</button>
+        <button class="bouton principal" type="submit" id="btnEnregistrer" data-i18n="actionSave">Enregistrer la fiche</button>
+      </div>
+      <p class="message" id="messageFormulaire" role="status"></p>
+    </form>
+  </section>
+
+  <section id="vue-beneficiaires" class="vue">
+    <div class="bandeau">
+      <div><h2 data-i18n="benefTitle">Bénéficiaires</h2><p class="sous" id="benefCompte"></p></div>
+      <div class="outils">
+        <input id="recherche" type="search" placeholder="Rechercher un code, un nom, un site" aria-label="Rechercher">
+        <select id="filtreProgramme" aria-label="Filtrer par programme"></select>
+        <select id="filtreZone" aria-label="Filtrer par zone"></select>
+      </div>
+    </div>
+    <div class="carte">
+      <table class="tableau">
+        <thead><tr>
+          <th data-i18n="thCode">Code</th><th data-i18n="thDate">Date</th><th data-i18n="thProgram">Programme</th>
+          <th data-i18n="thZone">Zone</th><th data-i18n="thQuality">Qualité</th><th data-i18n="thState">État</th><th></th>
+        </tr></thead>
+        <tbody id="corpsBeneficiaires"></tbody>
+      </table>
+      <p class="sous" id="aucunBenef"></p>
+    </div>
+  </section>
+
+  <section id="vue-temoignages" class="vue">
+    <div class="bandeau"><div><h2 data-i18n="testiTitle">Témoignages</h2><p class="sous" data-i18n="testiSub">Paroles de bénéficiaires, avec consentement et anonymisation.</p></div></div>
+    <div class="carte">
+      <div class="rang">
+        <div><label for="temoinProgramme" data-i18n="fieldProgram">Programme</label><select id="temoinProgramme"></select></div>
+        <div><label for="temoinZone" data-i18n="fieldZone">Zone d'intervention</label><select id="temoinZone"></select></div>
+      </div>
+      <label for="temoinTitre" data-i18n="testiTheme">Thème du témoignage</label>
+      <input id="temoinTitre" placeholder="Ex. retour au village, accès à l'eau, formation suivie">
+      <label for="temoinTexte" data-i18n="testiText">Paroles recueillies</label>
+      <textarea id="temoinTexte" placeholder="Retranscription fidèle, sans interprétation."></textarea>
+      <label class="case-ligne"><input type="checkbox" id="temoinAnon"> <span data-i18n="testiAnon">Publier sans nom ni élément identifiant.</span></label>
+      <div class="pied-formulaire"><button class="bouton principal" type="button" id="btnTemoin" data-i18n="testiSave">Enregistrer le témoignage</button></div>
+      <p class="message" id="messageTemoin"></p>
+    </div>
+    <div class="carte"><h3 data-i18n="testiList">Témoignages enregistrés</h3><div id="listeTemoignages" class="liste-temoins"></div></div>
+  </section>
+
+  <section id="vue-zones" class="vue">
+    <div class="bandeau"><div><h2 data-i18n="zonesTitle">Zones et difficultés</h2><p class="sous" data-i18n="zonesSub">Couverture, contraintes d'accès et priorité d'intervention.</p></div></div>
+    <div id="grilleZones" class="grille-zones"></div>
+  </section>
+
+  <section id="vue-rapports" class="vue">
+    <div class="bandeau"><div><h2 data-i18n="reportsTitle">Rapports et exports</h2><p class="sous" data-i18n="reportsSub">Données prêtes pour les bailleurs et les réunions de coordination.</p></div></div>
+    <div class="carte">
+      <h3 data-i18n="reportsExports">Exports</h3>
+      <div class="pied-formulaire">
+        <button class="bouton principal" type="button" id="btnCsv">CSV bénéficiaires</button>
+        <button class="bouton secondaire" type="button" id="btnCsvTemoins">CSV témoignages</button>
+        <button class="bouton secondaire" type="button" id="btnJson">Sauvegarde complète (JSON)</button>
+        <button class="bouton secondaire" type="button" id="btnImporter">Importer une sauvegarde</button>
+        <input type="file" id="fichierImport" accept="application/json" hidden>
+        <button class="bouton secondaire" type="button" id="btnImprimer">Version imprimable</button>
+      </div>
+      <p class="note" data-i18n="reportsNote">CSV ouvre dans Excel ; la sauvegarde JSON permet de transmettre les fiches au superviseur par clé USB ou WhatsApp.</p>
+    </div>
+    <div class="carte">
+      <h3 data-i18n="reportsSync">Synchronisation</h3>
+      <p class="sous" id="etatSync"></p>
+      <div class="pied-formulaire">
+        <button class="bouton principal" type="button" id="btnSync" data-i18n="actionSync">Envoyer au serveur</button>
+      </div>
+      <p class="message" id="messageSync"></p>
+    </div>
+  </section>
+
+  <section id="vue-reglages" class="vue">
+    <div class="bandeau"><div><h2 data-i18n="settingsTitle">Paramètres</h2><p class="sous" data-i18n="settingsSub">Serveur, identité de l'enquêteur, langues et protection des données.</p></div></div>
+
+    <div class="carte">
+      <h3 data-i18n="settingsServer">Connexion au serveur</h3>
+      <div class="rang">
+        <div><label for="serveur" data-i18n="fieldServer">Adresse du serveur</label><input id="serveur" placeholder="https://collecte.exemple.workers.dev"></div>
+        <div><label for="jeton" data-i18n="fieldToken">Jeton d'enquêteur</label><input id="jeton" type="password" autocomplete="off"></div>
+      </div>
+      <div><label for="emailSuperviseur" data-i18n="fieldEmail">Adresse de centralisation</label><input id="emailSuperviseur" type="email" placeholder="info@ghidcongo.org"></div>
+      <div class="pied-formulaire"><button class="bouton principal" type="button" id="btnReglages" data-i18n="actionSaveSettings">Enregistrer les paramètres</button></div>
+      <p class="message" id="messageReglages"></p>
+    </div>
+
+    <div class="carte">
+      <h3 data-i18n="settingsData">Protection des données</h3>
+      <ul class="liste-puces">
+        <li data-i18n="dataRule1">Le consentement est obligatoire avant tout enregistrement.</li>
+        <li data-i18n="dataRule2">Une fiche anonymisée ne conserve ni nom ni téléphone.</li>
+        <li data-i18n="dataRule3">Les photos et audios restent sur l'appareil jusqu'à l'envoi.</li>
+        <li data-i18n="dataRule4">Les exports doivent être contrôlés avant transmission à un tiers.</li>
+      </ul>
+      <div class="rang">
+        <div><label for="dureeConservation" data-i18n="fieldRetention">Durée de conservation des médias (mois)</label><input id="dureeConservation" type="number" min="1" max="60" value="24"></div>
+        <div><label>&nbsp;</label><button class="bouton secondaire" type="button" id="btnPurger" data-i18n="actionPurge">Purger les fiches envoyées</button></div>
+      </div>
+      <p class="note" id="notePurge"></p>
+    </div>
+
+    <div class="carte">
+      <h3 data-i18n="settingsAbout">À propos</h3>
+      <p class="note">Green Hope Initiative for Development · av. Lubumbashi 007, Kyeshero, Goma · info@ghidcongo.org · +243 995 781 106</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <p data-i18n="footerLine">Plateforme de collecte humanitaire · données protégées · fonctionnement hors réseau</p>
+</footer>
+
+<div class="tiroir" id="tiroir" hidden>
+  <div class="tiroir-fond" data-fermer></div>
+  <aside class="tiroir-panneau" role="dialog" aria-modal="true" aria-labelledby="tiroirTitre">
+    <header><h2 id="tiroirTitre"></h2><button class="icone" type="button" data-fermer aria-label="Fermer">✕</button></header>
+    <div id="tiroirContenu" class="tiroir-contenu"></div>
+  </aside>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
