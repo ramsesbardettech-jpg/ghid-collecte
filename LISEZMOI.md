@@ -55,3 +55,12 @@ Le jeton superviseur donne accès aux lectures : `GET /api/fiches`, `GET /api/st
 
 ## Contacts
 
+
+## Contacts de l'organisation
+
+Green Hope Initiative for Development (GHID)
+av. Lubumbashi 007, Kyeshero, Goma, Nord-Kivu, RDC
+info@ghidcongo.org · +243 995 781 106 · +243 998 538 936
+Site officiel : https://www.ghidcongo.org
+
+Toute demande relative à la plateforme, aux données collectées ou à leur suppression passe par ces coordonnées.
