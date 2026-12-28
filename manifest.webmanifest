@@ -1,0 +1,20 @@
+{
+  "name": "GHID · Collecte humanitaire",
+  "short_name": "GHID Collecte",
+  "description": "Enregistrement des bénéficiaires, témoignages et suivi par zone, utilisable hors réseau.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F7F4",
+  "theme_color": "#0B6B2C",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230B6B2C'/%3E%3Ctext x='256' y='330' font-family='Helvetica,Arial' font-size='220' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
