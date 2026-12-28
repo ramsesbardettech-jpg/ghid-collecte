@@ -1,5 +1,5 @@
-var CACHE = "ghid-collecte-v1";
-var FICHIERS = ["./", "./index.html", "./assets/styles.css", "./assets/data.js", "./assets/app.js", "./manifest.webmanifest"];
+var CACHE = "ghid-collecte-v2";
+var FICHIERS = ["./", "./index.html", "./assets/styles.css", "./assets/data.js", "./assets/modules.js", "./assets/app.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }).then(function () { self.skipWaiting(); }));

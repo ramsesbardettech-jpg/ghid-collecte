@@ -181,6 +181,7 @@
     if (nom === "zones") rendreZones();
     if (nom === "rapports") rendreRapports();
     if (nom === "reglages") rendreReglages();
+    if (window.RENDRE_MODULES && window.RENDRE_MODULES[nom]) window.RENDRE_MODULES[nom]();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -824,6 +825,7 @@
   }
 
   function finaliserDemarrage() {
+    window.ETAT_PLATEFORME = etat;
     appliquerTraductions();
     remplirListes();
     $("#date").value = jour();

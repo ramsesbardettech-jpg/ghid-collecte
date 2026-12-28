@@ -193,3 +193,91 @@ window.REFERENTIEL = {
     }
   }
 };
+
+/* ------------------------------------------------------------------
+   Profil institutionnel : faits repris du site officiel ghidcongo.org
+   (fondation, programmes, partenaires, chiffres publiés).
+------------------------------------------------------------------ */
+window.REFERENTIEL.profil = {
+  nom: "Green Hope Initiative for Development",
+  sigle: "GHID",
+  mission: "Fondée le 14 février 2022 à Goma par de jeunes leaders du Nord-Kivu, GHID agit avec les femmes, les familles déplacées et les communautés locales pour la paix, des moyens de subsistance dignes, un environnement sain et une meilleure santé.",
+  vision: "Cultiver la paix, éveiller l'esprit critique et bâtir des communautés résilientes : les jeunes de Goma ont traversé la guerre, les déplacements et les éruptions du Nyiragongo, et ce sont eux qui reconstruiront.",
+  historique: "Organisation à but non lucratif basée à Goma, active depuis février 2022 dans le Nord-Kivu. Approche intégrée : conflits, pauvreté, climat et santé sont traités ensemble, chaque activité étant conçue avec les personnes concernées.",
+  valeurs: [
+    { titre: "Approche intégrée", texte: "Conflits, pauvreté, climat et santé sont liés : les programmes se renforcent mutuellement." },
+    { titre: "Conçu avec les communautés", texte: "Chaque activité est bâtie avec les personnes servies, pour qu'elles s'approprient les résultats." },
+    { titre: "Équipe expérimentée", texte: "Projets communautaires, communication stratégique, plaidoyer et développement durable." },
+    { titre: "Partenariats de confiance", texte: "Collaboration avec des institutions nationales et internationales pour amplifier l'impact." }
+  ],
+  programmesDetail: {
+    paix: "Dialogue communautaire, médiation, éducation aux médias et lutte contre les discours de haine.",
+    autonomisation: "Formations professionnelles et entrepreneuriales, mentorat et appui aux activités génératrices de revenus.",
+    environnement: "Reboisement, recyclage des déchets, pavés écologiques en plastique et éducation climatique.",
+    sante: "Information sanitaire fiable, prévention des violences basées sur le genre, santé sexuelle et reproductive, bien-être mental."
+  },
+  chiffresPublies: [
+    { valeur: "11 440 +", texte: "jeunes, femmes et leaders formés ou mobilisés" },
+    { valeur: "69", texte: "projets communautaires réalisés" },
+    { valeur: "55", texte: "communautés accompagnées" },
+    { valeur: "6 878 +", texte: "arbres plantés" }
+  ],
+  partenaires: ["Pole Institute", "International Alert", "Yale Model African Union", "Kofi Annan Foundation", "Platform on Disaster Displacement", "Initiatives et Changement · Fondation de Caux"],
+  equipe: [
+    { nom: "Roger Israel Mutchanga Manara", role: "Direction" },
+    { nom: "Joviale Nabakatsia Saasita", role: "Coordination" },
+    { nom: "Keren Baraka Ndivito", role: "Programmes" },
+    { nom: "Iragi Cirhulwire Elie", role: "Programmes" }
+  ],
+  contacts: [
+    "av. Lubumbashi 007, Kyeshero, Goma, Nord-Kivu, RDC",
+    "info@ghidcongo.org",
+    "+243 995 781 106",
+    "+243 998 538 936"
+  ]
+};
+
+/* Modèles d'enquête proposés aux équipes de terrain. */
+window.REFERENTIEL.enquetes = [
+  {
+    nom: "Enregistrement de ménage",
+    objet: "Fiche de base pour inscrire un ménage et orienter ses besoins prioritaires.",
+    programme: "autonomisation", typeFiche: "enregistrement", duree: "20 à 30 minutes",
+    sections: [
+      { titre: "Identification", questions: ["Nom et prénom", "Sexe", "Âge", "Taille du ménage", "Téléphone", "Pièce d'identité"] },
+      { titre: "Situation", questions: ["Statut (résident, déplacé, retourné)", "Site ou quartier", "Date d'arrivée", "Situation de handicap"] },
+      { titre: "Besoins", questions: ["Besoins par ordre d'urgence", "Service reçu aujourd'hui", "Référencement partenaire"] },
+      { titre: "Consentement", questions: ["Consentement à l'enregistrement", "Consentement photo ou audio", "Anonymisation"] }
+    ]
+  },
+  {
+    nom: "Évaluation rapide des besoins",
+    objet: "Diagnostic de zone après un déplacement ou une catastrophe, pour prioriser l'intervention.",
+    programme: "sante", typeFiche: "enquete", duree: "45 minutes",
+    sections: [
+      { titre: "Contexte de la zone", questions: ["Accessibilité", "Risques de sécurité", "Services existants"] },
+      { titre: "Population", questions: ["Nombre de ménages estimé", "Part de femmes cheffes de ménage", "Enfants non accompagnés"] },
+      { titre: "Priorités", questions: ["Eau et assainissement", "Santé", "Abri", "Protection"] }
+    ]
+  },
+  {
+    nom: "Suivi post-activité",
+    objet: "Vérifier ce que les participants ont retenu et appliqué après une formation ou une sensibilisation.",
+    programme: "paix", typeFiche: "suivi", duree: "15 minutes",
+    sections: [
+      { titre: "Participation", questions: ["Activité suivie", "Date", "Présence effective"] },
+      { titre: "Effets", questions: ["Compétence acquise", "Action menée depuis", "Difficultés rencontrées"] },
+      { titre: "Suite", questions: ["Besoin d'accompagnement", "Visite de suivi souhaitée"] }
+    ]
+  },
+  {
+    nom: "Écoute protection",
+    objet: "Recueil confidentiel d'un récit de violence ou de vulnérabilité, avec orientation vers les services.",
+    programme: "sante", typeFiche: "ecoute", duree: "30 à 45 minutes",
+    sections: [
+      { titre: "Cadre de l'écoute", questions: ["Consentement explicite", "Confidentialité expliquée", "Anonymisation systématique"] },
+      { titre: "Récit", questions: ["Faits rapportés", "Date et lieu", "Personnes concernées"] },
+      { titre: "Orientation", questions: ["Service médical", "Service psychosocial", "Service juridique"] }
+    ]
+  }
+];

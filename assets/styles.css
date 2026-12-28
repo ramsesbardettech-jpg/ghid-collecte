@@ -150,3 +150,22 @@ input[readonly]{background:var(--fond)}
   body{background:#fff}
   .carte{box-shadow:none;border:1px solid #ccc}
 }
+
+/* Modules institutionnels */
+.liste-valeurs { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.liste-valeurs li { border-left: 3px solid #0B6B2C; padding-left: .9rem; }
+.liste-valeurs b { display: block; font-size: .95rem; }
+.liste-valeurs span { color: #5B6660; font-size: .9rem; line-height: 1.5; }
+.grille-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin: .6rem 0; }
+.chiffre-cle { background: #EEF5EF; border-radius: 12px; padding: .9rem 1rem; }
+.chiffre-cle b { display: block; font-size: 1.5rem; color: #0B6B2C; line-height: 1.1; }
+.chiffre-cle span { font-size: .82rem; color: #46524A; }
+.grille-equipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; }
+.membre { background: #FAFBF8; border: 1px solid #E3E8E2; border-radius: 12px; padding: .8rem 1rem; }
+.membre b { display: block; font-size: .95rem; }
+.membre span { font-size: .82rem; color: #5B6660; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.etiquette { background: #EEF5EF; color: #0B6B2C; border-radius: 999px; padding: .35rem .8rem; font-size: .82rem; font-weight: 600; }
+.tableau-defilant { overflow-x: auto; }
+#projetZones { min-height: 96px; }
+#vue-presentation .carte + .carte, #vue-indicateurs .carte, #vue-projets .carte { margin-top: 1rem; }

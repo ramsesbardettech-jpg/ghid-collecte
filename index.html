@@ -28,11 +28,15 @@
 </header>
 
 <nav class="onglets" aria-label="Navigation principale">
+  <button type="button" data-vue="presentation" aria-selected="false"><span>Présentation</span></button>
   <button type="button" data-vue="tableau" aria-selected="true"><span data-i18n="navDashboard">Tableau de bord</span></button>
   <button type="button" data-vue="collecte" aria-selected="false"><span data-i18n="navCollect">Nouvel enregistrement</span></button>
   <button type="button" data-vue="beneficiaires" aria-selected="false"><span data-i18n="navBenef">Bénéficiaires</span></button>
+  <button type="button" data-vue="enquetes" aria-selected="false"><span>Enquêtes</span></button>
   <button type="button" data-vue="temoignages" aria-selected="false"><span data-i18n="navTesti">Témoignages</span></button>
   <button type="button" data-vue="zones" aria-selected="false"><span data-i18n="navZones">Zones</span></button>
+  <button type="button" data-vue="projets" aria-selected="false"><span>Projets</span></button>
+  <button type="button" data-vue="indicateurs" aria-selected="false"><span>Indicateurs</span></button>
   <button type="button" data-vue="rapports" aria-selected="false"><span data-i18n="navReports">Rapports</span></button>
   <button type="button" data-vue="reglages" aria-selected="false"><span data-i18n="navSettings">Paramètres</span></button>
 </nav>
@@ -314,6 +318,69 @@
       <p class="note">Green Hope Initiative for Development · av. Lubumbashi 007, Kyeshero, Goma · info@ghidcongo.org · +243 995 781 106</p>
     </div>
   </section>
+
+  <section id="vue-presentation" class="vue">
+    <div class="bandeau">
+      <div><h2 id="profilNom">Green Hope Initiative for Development</h2><p class="sous"><span id="profilSigle">GHID</span> · Goma, Nord-Kivu, RDC · depuis le 14 février 2022</p></div>
+      <div class="entete-actions"><button class="bouton principal" type="button" data-aller="collecte">Nouvel enregistrement</button></div>
+    </div>
+    <div class="carte">
+      <h3>Qui nous sommes</h3>
+      <p id="profilMission"></p>
+      <h3>Notre vision</h3>
+      <p id="profilVision"></p>
+      <p class="note" id="profilHistorique"></p>
+    </div>
+    <div class="carte"><h3>Nos valeurs</h3><ul class="liste-valeurs" id="profilValeurs"></ul></div>
+    <div class="carte"><h3>Domaines d'intervention</h3><div class="grille-zones" id="profilDomaines"></div></div>
+    <div class="carte"><h3>Repères publiés et couverture actuelle</h3><div class="grille-chiffres" id="profilChiffres"></div><div class="grille-chiffres" id="profilReperes"></div><p class="note">Les repères proviennent du site officiel de GHID ; la couverture est calculée à partir des fiches saisies.</p></div>
+    <div class="carte"><h3>Équipe</h3><div class="grille-equipe" id="profilEquipe"></div></div>
+    <div class="carte"><h3>Partenaires et réseaux</h3><div class="etiquettes" id="profilPartenaires"></div></div>
+    <div class="carte"><h3>Contacts</h3><ul id="profilContact"></ul></div>
+  </section>
+
+  <section id="vue-projets" class="vue">
+    <div class="bandeau"><div><h2>Projets</h2><p class="sous">Registre des projets de GHID, avec avancement calculé à partir des fiches du terrain.</p></div></div>
+    <div class="carte">
+      <h3>Ajouter un projet</h3>
+      <form id="formulaireProjet">
+        <div class="rang">
+          <div><label for="projetNom">Nom du projet</label><input id="projetNom" required></div>
+          <div><label for="projetProgramme">Programme</label><select id="projetProgramme"></select></div>
+        </div>
+        <div class="rang">
+          <div><label for="projetDebut">Début</label><input id="projetDebut" type="date"></div>
+          <div><label for="projetFin">Fin</label><input id="projetFin" type="date"></div>
+          <div><label for="projetCible">Bénéficiaires visés</label><input id="projetCible" type="number" min="1"></div>
+        </div>
+        <div><label for="projetZones">Zones couvertes (plusieurs choix possibles)</label><select id="projetZones" multiple size="4"></select></div>
+        <div><label for="projetDescription">Objectif et activités</label><textarea id="projetDescription" rows="2"></textarea></div>
+        <div class="pied-formulaire"><button class="bouton principal" type="submit">Enregistrer le projet</button></div>
+        <p class="message" id="messageProjet"></p>
+      </form>
+    </div>
+    <div class="carte">
+      <h3>Registre</h3>
+      <p class="sous" id="compteProjets"></p>
+      <div class="tableau-defilant">
+        <table>
+          <thead><tr><th>Projet</th><th>Programme</th><th>Zones</th><th>Période</th><th>Cible</th><th>Réalisé</th><th>Avancement</th><th></th></tr></thead>
+          <tbody id="corpsProjets"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="vue-enquetes" class="vue">
+    <div class="bandeau"><div><h2>Modèles d'enquête</h2><p class="sous">Questionnaires prêts à l'emploi : choisissez un modèle, la fiche se prépare avec le bon programme et le bon type.</p></div></div>
+    <div class="grille-zones" id="modeleEnquetes"></div>
+  </section>
+
+  <section id="vue-indicateurs" class="vue">
+    <div class="bandeau"><div><h2>Indicateurs de suivi</h2><p class="sous">Mesures calculées en direct sur les fiches enregistrées, pour le suivi et les rapports bailleurs.</p></div></div>
+    <div class="grille-zones" id="grilleIndicateurs"></div>
+    <div class="carte"><h3>Bénéficiaires par zone</h3><div id="indicateursZones"></div></div>
+  </section>
 </main>
 
 <footer class="pied">
@@ -329,6 +396,7 @@
 </div>
 
 <script src="assets/data.js"></script>
+<script src="assets/modules.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
